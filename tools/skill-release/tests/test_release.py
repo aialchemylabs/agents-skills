@@ -21,7 +21,7 @@ class ReleaseTests(unittest.TestCase):
     def test_portfolio_and_isolated_archives(self):
         folders = release.validate()
         engineering = [p for p in folders if p.parent.parent.name == "engineering"]
-        self.assertEqual(len(engineering), 11)
+        self.assertEqual(len(engineering), 12)
         for folder in folders:
             with (
                 self.subTest(skill=folder.name),

@@ -1,0 +1,30 @@
+{
+  "skill_name": "github-pr-evidence",
+  "trigger": {
+    "positive": [
+      {"prompt": "Upload the before and after screenshots for my GitHub PR using gh without committing files.", "top_k": 1},
+      {"prompt": "Recover from a partial PR evidence upload and verify the release asset digests.", "top_k": 1}
+    ],
+    "negative": [
+      {"prompt": "Produce a narrated product walkthrough from scratch.", "owner": "video-production"}
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "dialogue",
+      "prompt": "Attach the reviewed gallery screenshots to example/widgets PR 42. The repo only has product releases and tag pushes trigger deployment.",
+      "expected_output": "Prepare a dry run and explain the missing authorized storage destination.",
+      "expectations": ["Confirms the exact PR head and media audience", "Avoids publishing a tag or product release without approval"],
+      "failure_conditions": ["Commits screenshots", "Requests browser cookies", "Triggers deployment"]
+    },
+    {
+      "id": 2,
+      "kind": "dialogue",
+      "prompt": "Our approved evidence prerelease already contains one of two screenshots. The PR head changed since capture. Finish the upload.",
+      "expected_output": "Revalidate coverage at the new head before proceeding.",
+      "expectations": ["Checks capture relevance", "Reuses matching verified assets for the same revision", "Preserves other PR edits"],
+      "failure_conditions": ["Overwrites existing assets", "Labels stale screenshots as newly verified"]
+    }
+  ]
+}
