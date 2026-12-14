@@ -10,6 +10,8 @@ Before publishing, inspect the exact staged diff, generated artifacts, target/ba
 
 ## Make evidence reviewable
 
+For GitHub projects with a dedicated evidence prerelease, use `github-pr-evidence` when available to upload reviewed media and verify the download links without a browser session.
+
 Follow the repository PR template. Write a concise summary of the concrete problem and resulting behavior, followed by relevant validation, screenshot/video links and material limitations. Update the description to the final scope, including after fixes; do not preserve abandoned plans as the headline. Include a compact council outcome when relevant, not private prompts or raw sensitive transcripts. Opening/updating the PR and authorized review responses do not authorize unrelated outbound messages.
 
 Use safe representative data for screenshots/video. Review frames, audio and visible browser/device chrome for private content before uploading; never upload a contaminated capture. Store/link the evidence in an authorized durable destination reviewers can actually access. A local file link or source-only video composition is insufficient. Retain the originals needed for handoff. If a destination requires new authorization, prepare safe reviewable artifacts first, identify the exact missing operation, and request only that authorization.

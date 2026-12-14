@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub PR Evidence"
+  short_description: "Publish verified screenshots and recordings for a PR"
+  default_prompt: "Use $github-pr-evidence to verify the PR head, publish reviewed media to the approved destination and link it in the PR."

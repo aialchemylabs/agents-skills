@@ -9,6 +9,7 @@ use the capabilities already available in the host agent.
 | Skill | What it does |
 | --- | --- |
 | `feature-delivery-full-stop` | Plans and coordinates a feature, verifies it, raises a PR with available screenshot/video evidence, watches checks and reviews, and merges when ready. |
+| `github-pr-evidence` | Uploads reviewed screenshots and recordings to an approved GitHub prerelease and verifies their digests before returning PR links. |
 | `code-review-and-quality` | Applies the council workflow to code correctness, requirements, security, performance, and maintainability. |
 | `code-simplification` | Removes unnecessary complexity while preserving observable behavior. |
 | `frontend-ui-engineering` | Implements responsive, accessible interfaces in the project's existing stack. |
