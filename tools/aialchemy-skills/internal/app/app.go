@@ -89,6 +89,9 @@ func writeJSON(w io.Writer, v any) *ExitError {
 
 // loadCatalog fetches, parses, and validates the configured catalog.
 func loadCatalog(ctx context.Context, cfg *Config) ([]catalog.Entry, []catalog.Problem, *ExitError) {
+	if cfg.CatalogURL == "" {
+		return nil, nil, errf(ExitUsage, "catalog URL is required: pass --catalog or set %s", EnvCatalog)
+	}
 	data, err := catalog.Fetch(ctx, cfg.CatalogURL, catalog.FetchOptions{
 		AllowLoopbackHTTP: cfg.CatalogExplicit,
 		APIKey:            cfg.APIKey,

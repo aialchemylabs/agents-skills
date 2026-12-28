@@ -36,7 +36,8 @@ aialchemy-skills uninstall --skill <name>  # remove managed links for one skill
 aialchemy-skills uninstall --all --purge   # remove everything installer-owned
 ```
 
-Common flags accepted by every command: `--catalog URL`, `--json`,
+Common flags accepted by every command: `--catalog URL` (or
+`AIALCHEMY_SKILLS_CATALOG`, required until a catalog is saved in local state), `--json`,
 `--data-dir`, `--state-dir`, `--cache-dir`, `--user-home`, and repeatable
 `--allow-repository URL`. Git content requires `--allow-git-source`.
 
@@ -48,7 +49,7 @@ it can perform this temporary discovery fetch. Plugin hooks and scripts never ru
 
 ## Git flow and shared activation
 
-1. The catalog (`https://gateway.example/claude-code/marketplace.json`)
+1. The configured catalog (for example `https://gateway.example/claude-code/marketplace.json`)
    is fetched with size and time bounds and validated entry by entry: name
    rules, unambiguous JSON fields, `git-subdir` source type (only with `--allow-git-source`), HTTPS/SSH URLs
    without credentials, a
@@ -224,7 +225,7 @@ Gateway-only content delivery is the default. A catalog entry uses:
 
 `url`, `path` and `sha` retain reviewed source provenance; they are not fetched for an archive entry. `archive_url` must share the configured catalog origin. Both catalog and archive receive `AIALCHEMY_SKILLS_API_KEY` from the environment; the key is never stored in state or manifests. Cross-origin redirects, wrong digests, unsafe ZIP entries, oversized packages and unmanaged link collisions fail before activation. Rollback revalidates the retained release offline.
 
-`git-subdir` entries require the explicit `--allow-git-source` opt-in. The built-in catalog address supports the native plugin marketplace described above; point `--catalog` or `AIALCHEMY_SKILLS_CATALOG` at a deployed per-skill archive catalog for gateway-only downloads. The [release client](../skill-release/README.md) builds/publishes artifacts and emits that archive catalog; serving it is an infrastructure operation.
+`git-subdir` entries require the explicit `--allow-git-source` opt-in. Pass `--catalog` or `AIALCHEMY_SKILLS_CATALOG` pointing at your plugin marketplace or deployed per-skill archive catalog for gateway-only downloads. The [release client](../skill-release/README.md) builds/publishes artifacts and emits that archive catalog; serving it is an infrastructure operation.
 
 ## Provider discovery
 
@@ -234,10 +235,10 @@ All provider links point to the same immutable installed content; project-local 
 |---|---|---|
 | codex | `~/.agents/skills` | Existing Codex adapter |
 | claude | `~/.claude/skills` | Existing Claude adapter |
-| cursor | `~/.cursor/skills` | Cursor discovery user-level skill directory |
+| cursor | `~/.cursor/skills` | Cursor user-level skill directory |
 | grok | `~/.grok/skills` | [Grok Build skill locations](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) |
 | opencode | `~/.config/opencode/skills` | [OpenCode skill locations](https://opencode.ai/docs/skills/) |
-| antigravity | `~/.gemini/config/skills` | Antigravity CLI discovery user-level skill directory |
+| antigravity | `~/.gemini/config/skills` | Antigravity CLI user-level skill directory |
 | kiro | `~/.kiro/skills` | [Kiro skill scope](https://kiro.dev/docs/skills/) |
 | hermes | `~/.hermes/skills/aialchemy` | Existing Hermes adapter |
 

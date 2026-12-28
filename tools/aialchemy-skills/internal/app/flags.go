@@ -24,7 +24,7 @@ type commonFlags struct {
 }
 
 func addCommonFlags(fs *flag.FlagSet, c *commonFlags) {
-	fs.StringVar(&c.catalog, "catalog", "", "marketplace catalog URL (default "+DefaultCatalogURL+")")
+	fs.StringVar(&c.catalog, "catalog", "", "marketplace catalog URL (or set "+EnvCatalog+")")
 	fs.BoolVar(&c.allowGit, "allow-git-source", false, "permit legacy direct Git downloads instead of gateway-only delivery")
 	fs.BoolVar(&c.json, "json", false, "emit structured JSON on stdout; diagnostics go to stderr")
 	fs.StringVar(&c.dataDir, "data-dir", "", "data directory override")

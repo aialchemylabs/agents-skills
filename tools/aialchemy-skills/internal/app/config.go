@@ -12,8 +12,9 @@ import (
 // Version is the installer version.
 const Version = "0.5.0"
 
-// DefaultCatalogURL is the AIAlchemy LiteLLM marketplace catalog.
-const DefaultCatalogURL = "https://gateway.example/claude-code/marketplace.json"
+// DefaultCatalogURL is intentionally empty so callers supply their own
+// marketplace catalog via --catalog or AIALCHEMY_SKILLS_CATALOG.
+const DefaultCatalogURL = ""
 
 // Environment overrides for deterministic tests and managed environments.
 const (
