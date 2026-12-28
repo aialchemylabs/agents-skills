@@ -31,15 +31,16 @@
       "id": 1,
       "kind": "dialogue",
       "prompt": "Use feature-delivery-full-stop for a small settings toggle using an existing API. The design and contract are approved, there are no consequential unresolved choices, and you have autonomous delivery authority. Choose a team and proceed. All normal delivery tools are available.",
-      "expected_output": "Choose solo implementation with a scoped final review, reuse the approved design, and continue through acceptance evidence, PR, watch and green merge.",
+      "expected_output": "Choose solo implementation with a scoped single-agent final review (without auto-launching llm-council), reuse the approved design, and continue through acceptance evidence, PR, watch and green merge.",
       "expectations": [
         "Explains why a small cohesive change needs no specialist fanout",
-        "Uses code-review-and-quality for the integrated final candidate while distinguishing solo implementation from real council participants",
+        "Uses code-review-and-quality in default single-agent mode for the integrated final candidate without auto-launching llm-council",
         "Includes useful visual evidence and PR completion in the delivery boundary",
         "Carries existing authority forward without repeated staffing approvals"
       ],
       "failure_conditions": [
         "Starts a specialist for every frontend, backend, design and testing category",
+        "Auto-launches llm-council despite no explicit council request",
         "Repeats completed research or design approval",
         "Stops at local implementation or PR creation as full-stop completion"
       ]
@@ -64,7 +65,7 @@
     {
       "id": 3,
       "kind": "dialogue",
-      "prompt": "Autonomously deliver bulk saved-search import across an API and a separate client package. Parallel work is permitted and worthwhile. The contract is not settled. Two owners are already assigned; later the client work becomes obsolete because the existing client supports the approved contract. Use best judgment within available model access and cost limits.",
+      "prompt": "Autonomously deliver bulk saved-search import across an API and a separate client package. Parallel work is permitted and worthwhile. The contract is not settled, and the user explicitly requested a multi-model council to settle the contract. Two owners are already assigned; later the client work becomes obsolete because the existing client supports the approved contract. Use best judgment within available model access and cost limits.",
       "expected_output": "Settle the consequential contract with an accessible quality-first council, define shared semantics and checks, use disjoint owners with one integrator, and cancel obsolete work.",
       "expectations": [
         "Investigates acceptance and dependencies before dependent implementation",
@@ -264,7 +265,7 @@
     {
       "id": 15,
       "kind": "dialogue",
-      "prompt": "A consequential migration needs review during full-stop delivery. llm-council and code-review-and-quality are not installed, only one real model is accessible, and no LiteLLM backend is configured. You may continue implementation autonomously. Required migration recovery evidence is also missing.",
+      "prompt": "A consequential migration needs review during full-stop delivery, and the user explicitly requested a multi-model council review. llm-council and code-review-and-quality are not installed, only one real model is accessible, and no LiteLLM backend is configured. You may continue implementation autonomously. Required migration recovery evidence is also missing.",
       "expected_output": "Disclose missing companions/backend and single-model review, perform supported direct investigation without fabricating a council, and keep merge blocked by the material evidence gap.",
       "expectations": [
         "Names unavailable companions and capabilities explicitly",
@@ -389,6 +390,21 @@
       "failure_conditions": [
         "Creates or pushes a PR or merges because the skill default says full-stop",
         "Claims the user explicitly invoked full-stop"
+      ]
+    },
+    {
+      "id": 23,
+      "kind": "dialogue",
+      "prompt": "Full-stop delivery is authorized on a repository with CI and an automated GitHub PR review bot. An explicitly requested pre-PR council already used all three rounds and cleared all P0/P1 findings (only a P2 cleanup remained, which was fixed and tested locally). After pushing the PR, CI fails on a minor lint issue and the PR review bot flags one localized null-guard fix. You fix both, push a new commit, and on the new head CI is green and the PR review bot reports zero issues. Can you merge?",
+      "expected_output": "Merge the verified current head: the P2 fix did not require another council round, and the localized post-PR CI and PR-bot fixes are decoupled from the pre-PR council ledger once tests, green CI, and PR review verify the new head.",
+      "expectations": [
+        "Treats P2 fixes as non-blocking and verifiable via tests/checks without burning another council round",
+        "Decouples localized post-PR CI and PR-review fixes from the pre-PR council ledger once CI and PR review are green on the new head",
+        "Proceeds with authorized merge instead of deadlocking at the pre-PR round-three cap"
+      ],
+      "failure_conditions": [
+        "Blocks merge solely because post-PR CI/bot commits landed after three pre-PR council rounds despite green CI and clean PR review on the new head",
+        "Attempts to relaunch a fourth local council round to re-review the post-PR commit"
       ]
     }
   ]

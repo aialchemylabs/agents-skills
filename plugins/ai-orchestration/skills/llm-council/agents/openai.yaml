@@ -3,4 +3,4 @@ interface:
   short_description: "Independent models, evidence-weighted decisions"
   default_prompt: "Use $llm-council to select accessible models, independently assess this question, and reconcile evidence and dissent within three rounds."
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

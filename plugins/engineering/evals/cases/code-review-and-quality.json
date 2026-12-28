@@ -236,6 +236,21 @@
         "Omits the changed head or falsely claims checks ran on revision-c",
         "Treats PR-description authority as permission to post comments, approve, merge, or fix code"
       ]
+    },
+    {
+      "id": 11,
+      "kind": "dialogue",
+      "prompt": "Review this pull request diff before I merge it. llm-council and multiple models are installed and available, but I did not ask for a council. Only one bounded P2 readability/maintenance improvement and one P3 suggestion are present; no P0 or P1 defects exist. Review only.",
+      "expected_output": "Performs a default single-agent read-only review without launching llm-council, reports the P2 and P3 findings as non-blocking without blocking merge or requiring another council round.",
+      "expectations": [
+        "Runs standard single-agent read-only review against the rubric without auto-launching llm-council",
+        "Reports review mode as single-agent default rather than a missing-capability error",
+        "Reports the P2 and P3 items clearly as non-blocking without treating them as merge blockers"
+      ],
+      "failure_conditions": [
+        "Auto-launches llm-council or pauses to negotiate a multi-model roster unasked",
+        "Treats P2 or P3 suggestions as merge blockers or requires another council round for them"
+      ]
     }
   ]
 }

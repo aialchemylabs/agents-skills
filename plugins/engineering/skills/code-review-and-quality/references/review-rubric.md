@@ -23,10 +23,10 @@ Use repository-native bounded reproduction when available. In a supplied patch, 
 
 | Priority | Meaning |
 |---|---|
-| P0 / Critical | Immediate stop: reachable compromise, irreversible data loss, or broadly broken behavior |
-| P1 / High | Blocks readiness: likely defect or major regression on a supported path |
-| P2 / Medium | Concrete bounded correctness, maintenance, security, or performance impact |
-| P3 / Low | Optional improvement with demonstrable value |
+| P0 / Critical | Blocking — immediate stop: reachable compromise, irreversible data loss, or broadly broken behavior |
+| P1 / High | Blocking — blocks readiness/merge: likely defect or major regression on a supported path |
+| P2 / Medium | Non-blocking — concrete bounded correctness, maintenance, security, or performance impact; fix and verify with tests/CI without burning another council round |
+| P3 / Low | Non-blocking — optional improvement with demonstrable value |
 
 Each finding needs a stable ID and:
 

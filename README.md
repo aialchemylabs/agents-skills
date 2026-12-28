@@ -10,7 +10,7 @@ use the capabilities already available in the host agent.
 | --- | --- |
 | `feature-delivery-full-stop` | Plans and coordinates a feature, verifies it, raises a PR with available screenshot/video evidence, watches checks and reviews, and merges when ready. |
 | `github-pr-evidence` | Uploads reviewed screenshots and recordings to an approved GitHub prerelease and verifies their digests before returning PR links. |
-| `code-review-and-quality` | Applies the council workflow to code correctness, requirements, security, performance, and maintainability. |
+| `code-review-and-quality` | Reviews code for correctness, requirements, security, performance, and maintainability (single-agent by default; optional `llm-council` when explicitly requested). |
 | `code-simplification` | Removes unnecessary complexity while preserving observable behavior. |
 | `frontend-ui-engineering` | Implements responsive, accessible interfaces in the project's existing stack. |
 | `performance-optimization` | Measures a bottleneck, improves it, and checks the result. |
@@ -36,19 +36,22 @@ separately from playback and audio review.
 
 ## AI orchestration
 
-`llm-council` brings multiple models to a question, proposal, or review. It works
-through available harness delegates or a configured LiteLLM gateway. It discovers
-accessible models, proposes a roster based on the task, gathers independent
-assessments, and reports the recommendation and disagreements.
+`llm-council` brings multiple models to a question, proposal, or review when
+explicitly requested (opt-in only; never auto-launched for ordinary delivery or
+default code review). It works through available harness delegates or a
+configured LiteLLM gateway. It discovers accessible models, proposes a roster
+based on the task, gathers independent assessments, and reports the
+recommendation and disagreements.
 
-Council runs stop after at most three rounds. Interactive runs request roster
-approval; explicitly autonomous runs can choose within the user's existing
-permissions and limits. Named model choices are respected. A failed member or
-an unresolved finding stays visible in the report.
+Council runs stop after at most three rounds, reserving re-rounds and merge
+blocks for P0/P1 defects. Interactive runs request roster approval; explicitly
+autonomous runs can choose within the user's existing permissions and limits.
+Named model choices are respected. A failed member or an unresolved finding
+stays visible in the report.
 
-Code review uses the same council workflow with an engineering rubric. Install
-the orchestration plugin alongside engineering to use that multi-model path.
-Ordinary implementation does not require a council for every change.
+`code-review-and-quality` defaults to a single-agent read-only review against
+its engineering rubric. Install the orchestration plugin alongside engineering
+if you want to opt into the multi-model council path.
 
 ## Business
 
