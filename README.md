@@ -18,7 +18,7 @@ use the capabilities already available in the host agent.
 | `ui-design-exploration` | Creates and compares original design alternatives before implementation. |
 | `documentation-and-adrs` | Writes and maintains technical documentation and decision records grounded in the code. |
 | `technical-diagrams` | Produces editable diagrams with SVG, PNG, or HTML exports. |
-| `video-production` | Plans stories, records product walkthroughs, and renders edited videos with captions and export checks. |
+| `video-production` | Plans stories, generates Flow footage and reference images, records product walkthroughs, and renders edited videos with export checks. |
 | `session-housekeeping` | Tracks session resources and removes disposable work while preserving deliverables and active tasks. |
 
 In this collection, **full-stop includes merging the PR**. An explicit request
@@ -30,9 +30,11 @@ products, exploration develops alternatives, and frontend engineering implements
 the selected direction. Use only the stages the task needs.
 
 `video-production` handles planning-only requests as well as finished videos. It
-supports actual screen recordings and programmatic compositions; the included
-Remotion starter is optional. Render checks and frame inspection are reported
-separately from playback and audio review.
+supports actual screen recordings, subscription-backed Google Flow generation
+through gflow-cli, and programmatic compositions; the included Remotion starter
+is optional. Colab is an optional compute path, with separate billing and runtime
+cleanup. Setup-only requests do not trigger generation or cloud jobs. Render
+checks and frame inspection are reported separately from playback and audio review.
 
 ## AI orchestration
 
